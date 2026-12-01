@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/divinae/plasma-applet-"
 "eventcalendar\n"
-"POT-Creation-Date: 2026-12-01 16:42+0100\n"
+"POT-Creation-Date: 2026-12-01 17:37+0100\n"
 "PO-Revision-Date: 2018-06-07 01:37+0300\n"
 "Last-Translator: Chris P <skylin@protonmail.com>\n"
 "Language-Team: Chris P <skylin@protonmail.com>\n"
@@ -2380,8 +2380,8 @@ msgid "None"
 msgstr "Κανένα"
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid "Forecast chart"
-msgstr "Γράφημα πρόγνωσης"
+msgid "Chart"
+msgstr "Διάγραμμα"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Simple"
@@ -2418,6 +2418,10 @@ msgstr "Ποσότητες βροχής"
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "The total under the chart, the amounts at the heaviest hours"
 msgstr "Το σύνολο κάτω από το γράφημα, οι ποσότητες στις πιο βροχερές ώρες"
+
+#: ../contents/ui/config/ConfigWeather.qml
+msgid "Forecast"
+msgstr "Πρόγνωση"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Not signed in to this Google account. Sign in again."
@@ -3494,6 +3498,36 @@ msgstr "ddd d MMM"
 #: ../contents/ui/FindTimeView.qml
 msgid "Next day"
 msgstr "Επόμενη ημέρα"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Snow (in)"
+msgstr "Χιόνι (in)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Snow (cm)"
+msgstr "Χιόνι (cm)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Wind (mph)"
+msgstr "Άνεμος (mph)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Wind (km/h)"
+msgstr "Άνεμος (km/h)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Rain (%)"
+msgstr "Υετός (%)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Rain (mm)"
+msgstr "Υετός (mm)"
 
 #: ../contents/ui/GoToDateView.qml
 msgid "Go to Date"
@@ -4957,6 +4991,9 @@ msgstr "Δεν υπάρχουν άλλα γεγονότα σήμερα"
 msgctxt "%1 = Home, Office, ..."
 msgid "Working location: %1"
 msgstr "Τοποθεσία εργασίας: %1"
+
+#~ msgid "Forecast chart"
+#~ msgstr "Γράφημα πρόγνωσης"
 
 #~ msgid "Couldn't search Google Calendar"
 #~ msgstr "Αδυναμία αναζήτησης στο Ημερολόγιο Google"

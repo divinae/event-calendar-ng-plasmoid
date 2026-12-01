@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/divinae/plasma-applet-"
 "eventcalendar\n"
-"POT-Creation-Date: 2026-12-01 16:42+0100\n"
+"POT-Creation-Date: 2026-12-01 17:37+0100\n"
 "PO-Revision-Date: 2022-10-25 17:15+0900\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2298,8 +2298,8 @@ msgid "None"
 msgstr "없음"
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid "Forecast chart"
-msgstr "예보 차트"
+msgid "Chart"
+msgstr "차트"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Simple"
@@ -2336,6 +2336,10 @@ msgstr "강수량"
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "The total under the chart, the amounts at the heaviest hours"
 msgstr "차트 아래에 합계, 비가 가장 많이 오는 시간에 양 표시"
+
+#: ../contents/ui/config/ConfigWeather.qml
+msgid "Forecast"
+msgstr "예보"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Not signed in to this Google account. Sign in again."
@@ -3393,6 +3397,36 @@ msgstr "MMM d일 (ddd)"
 #: ../contents/ui/FindTimeView.qml
 msgid "Next day"
 msgstr "다음 날"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Snow (in)"
+msgstr "적설 (in)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Snow (cm)"
+msgstr "적설 (cm)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Wind (mph)"
+msgstr "바람 (mph)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Wind (km/h)"
+msgstr "바람 (km/h)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Rain (%)"
+msgstr "강수 확률 (%)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Rain (mm)"
+msgstr "강수량 (mm)"
 
 #: ../contents/ui/GoToDateView.qml
 msgid "Go to Date"
@@ -4821,6 +4855,9 @@ msgstr "오늘은 더 이상 일정이 없습니다"
 msgctxt "%1 = Home, Office, ..."
 msgid "Working location: %1"
 msgstr "근무 위치: %1"
+
+#~ msgid "Forecast chart"
+#~ msgstr "예보 차트"
 
 #~ msgid "Couldn't search Google Calendar"
 #~ msgstr "Google 캘린더를 검색할 수 없음"

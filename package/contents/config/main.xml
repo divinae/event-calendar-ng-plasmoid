@@ -646,6 +646,14 @@
 			<!-- The Weather panel's hourly chart. enum: simple, fancy -->
 			<default>simple</default>
 		</entry>
+		<entry name="weatherForecastStyle" type="string">
+			<!-- The Weather panel's next days. enum: simple (a row each), fancy (columns: the high and the low on one scale, the rain, snow or wind behind) -->
+			<default>simple</default>
+		</entry>
+		<entry name="weatherForecastMetric" type="string">
+			<!-- The fancy Forecast's bars, chosen in its menu. enum: rain (the chance, else the amount), snow, wind -->
+			<default>rain</default>
+		</entry>
 		<entry name="weatherChartLargeIcons" type="bool">
 			<default>false</default>
 		</entry>

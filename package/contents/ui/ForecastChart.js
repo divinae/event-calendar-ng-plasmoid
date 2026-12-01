@@ -219,3 +219,40 @@ function rainTotal(points) {
 		return sum + (point.precipitation || 0)
 	}, 0)
 }
+
+//--- The Forecast's columns (Settings > Weather > Forecast > Fancy): the next days side by side, a
+// bar behind each for the rain, the snow or the wind. days: daily items (WeatherApi.js), their pop,
+// snow and wind optional.
+
+// The bars the days have data for, in the menu's order: 'rain' always (the chance, else the amount).
+function dayMetrics(days) {
+	var list = ['rain']
+	;['snow', 'wind'].forEach(function(key) {
+		if ((days || []).some(function(day) { return typeof day[key] === 'number' })) {
+			list.push(key)
+		}
+	})
+	return list
+}
+
+// The rain as the chance (%) when a day has one, else as the amount (mm).
+function rainAsChance(days) {
+	return (days || []).some(function(day) { return typeof day.pop === 'number' })
+}
+
+// A day's bar value: the chance in % (0..100), the rain in mm, the snow in cm or the wind's speed.
+function dayValue(day, metric, asChance) {
+	var value = metric === 'rain' ? (asChance ? day.pop * 100 : day.precipitation)
+		: metric === 'snow' ? day.snow : day.wind
+	return typeof value === 'number' && isFinite(value) ? Math.max(0, value) : 0
+}
+
+// The value of a full bar: 100% for the chance, else the days' highest, at least a little (a bit of
+// drizzle or a breeze stays a low bar).
+function dayScale(days, metric, asChance) {
+	if (metric === 'rain' && asChance) {
+		return 100
+	}
+	var floor = metric === 'rain' ? 5 : metric === 'snow' ? 2 : 30
+	return (days || []).reduce(function(max, day) { return Math.max(max, dayValue(day, metric, asChance)) }, floor)
+}

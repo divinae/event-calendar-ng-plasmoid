@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/divinae/plasma-applet-"
 "eventcalendar\n"
-"POT-Creation-Date: 2026-12-01 16:42+0100\n"
+"POT-Creation-Date: 2026-12-01 17:37+0100\n"
 "PO-Revision-Date: 2019-04-17 16:43+0800\n"
 "Last-Translator: Core小睿 <i@coreja.com>\n"
 "Language-Team: \n"
@@ -2238,8 +2238,8 @@ msgid "None"
 msgstr "无"
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid "Forecast chart"
-msgstr "预报图表"
+msgid "Chart"
+msgstr "图表"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Simple"
@@ -2276,6 +2276,10 @@ msgstr "降雨量"
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "The total under the chart, the amounts at the heaviest hours"
 msgstr "图表下方显示总量，雨量最大的时段显示数值"
+
+#: ../contents/ui/config/ConfigWeather.qml
+msgid "Forecast"
+msgstr "预报"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Not signed in to this Google account. Sign in again."
@@ -3333,6 +3337,36 @@ msgstr "M月d日 ddd"
 #: ../contents/ui/FindTimeView.qml
 msgid "Next day"
 msgstr "后一天"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Snow (in)"
+msgstr "降雪 (in)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Snow (cm)"
+msgstr "降雪 (cm)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Wind (mph)"
+msgstr "风速 (mph)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Wind (km/h)"
+msgstr "风速 (km/h)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Rain (%)"
+msgstr "降水概率 (%)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Rain (mm)"
+msgstr "降水量 (mm)"
 
 #: ../contents/ui/GoToDateView.qml
 msgid "Go to Date"
@@ -4751,6 +4785,9 @@ msgstr "今天没有更多事件"
 msgctxt "%1 = Home, Office, ..."
 msgid "Working location: %1"
 msgstr "工作地点：%1"
+
+#~ msgid "Forecast chart"
+#~ msgstr "预报图表"
 
 #~ msgid "Couldn't search Google Calendar"
 #~ msgstr "无法查找 Google 日历"

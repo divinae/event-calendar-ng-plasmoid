@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/divinae/plasma-applet-eventcalendar\n"
-"POT-Creation-Date: 2026-12-01 16:42+0100\n"
+"POT-Creation-Date: 2026-12-01 17:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1966,7 +1966,7 @@ msgid "None"
 msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid "Forecast chart"
+msgid "Chart"
 msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
@@ -2003,6 +2003,10 @@ msgstr ""
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "The total under the chart, the amounts at the heaviest hours"
+msgstr ""
+
+#: ../contents/ui/config/ConfigWeather.qml
+msgid "Forecast"
 msgstr ""
 
 #: ../contents/ui/config/GoogleLoginManager.qml
@@ -3047,6 +3051,36 @@ msgstr ""
 
 #: ../contents/ui/FindTimeView.qml
 msgid "Next day"
+msgstr ""
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Snow (in)"
+msgstr ""
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Snow (cm)"
+msgstr ""
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Wind (mph)"
+msgstr ""
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Wind (km/h)"
+msgstr ""
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Rain (%)"
+msgstr ""
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Rain (mm)"
 msgstr ""
 
 #: ../contents/ui/GoToDateView.qml

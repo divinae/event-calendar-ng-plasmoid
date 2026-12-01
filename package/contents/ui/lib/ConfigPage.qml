@@ -308,6 +308,8 @@ KCM.SimpleKCM {
 	property var cfg_weatherIconBackgroundDefault
 	property var cfg_weatherChartStyle
 	property var cfg_weatherChartStyleDefault
+	property var cfg_weatherForecastStyle
+	property var cfg_weatherForecastStyleDefault
 	property var cfg_weatherChartLargeIcons
 	property var cfg_weatherChartLargeIconsDefault
 	property var cfg_weatherChartRainAmounts
