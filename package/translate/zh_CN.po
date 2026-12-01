@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/divinae/plasma-applet-"
 "eventcalendar\n"
-"POT-Creation-Date: 2026-11-15 19:16+0100\n"
+"POT-Creation-Date: 2026-12-01 16:42+0100\n"
 "PO-Revision-Date: 2019-04-17 16:43+0800\n"
 "Last-Translator: Core小睿 <i@coreja.com>\n"
 "Language-Team: \n"
@@ -100,13 +100,11 @@ msgctxt "more events not shown in a month day cell"
 msgid "+%1"
 msgstr "+%1"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: %1 didn't accept the user name or password"
 msgstr "CalDAV：%1 不接受该用户名或密码"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 #: ../contents/ui/calendars/GoogleCalendarManager.qml
 #: ../contents/ui/calendars/GoogleTasksManager.qml
 #: ../contents/ui/calendars/ICalManager.qml
@@ -114,35 +112,33 @@ msgstr "CalDAV：%1 不接受该用户名或密码"
 msgid "Could not connect"
 msgstr "无法连接"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: the password couldn't be read from the keyring"
 msgstr "CalDAV：无法从密钥环读取密码"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid ""
 "CalDAV needs Python modules: install them in Settings > Calendars > CalDAV"
 msgstr "CalDAV 需要 Python 模块：请在 设置 > 日历 > CalDAV 中安装"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "The event was changed elsewhere meanwhile; it's loaded again"
 msgstr "该事件在此期间已在别处更改；已重新加载"
 
+#: ../contents/ui/calendars/CalDAVHelper.qml
 #: ../contents/ui/calendars/CalDAVManager.qml
 #: ../contents/ui/calendars/CalDAVTasksManager.qml
 #: ../contents/ui/config/CalendarsCalDAV.qml
 msgid "Unknown error"
 msgstr "未知错误"
 
+#: ../contents/ui/calendars/CalDAVHelper.qml
 #: ../contents/ui/calendars/CalDAVManager.qml
 #: ../contents/ui/calendars/CalDAVTasksManager.qml
 msgid "CalDAV: %1"
 msgstr "CalDAV：%1"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: an unexpected answer"
 msgstr "CalDAV：意外的响应"
 
@@ -1968,6 +1964,26 @@ msgstr "接下来（日视图）"
 #: ../contents/ui/config/ConfigViews.qml ../contents/ui/MoonPanel.qml
 msgid "Moon"
 msgstr "月亮"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Symbol"
+msgstr "符号"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Outlined symbol"
+msgstr "轮廓符号"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Emoji"
+msgstr "表情符号"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Drawn moon"
+msgstr "绘制的月亮"
 
 #: ../contents/ui/config/ConfigViews.qml
 msgid "Up next shows"

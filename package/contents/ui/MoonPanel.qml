@@ -6,8 +6,8 @@ import org.kde.plasma.components as PlasmaComponents3
 import "Shared.js" as Shared
 import "Moon.js" as Moon
 
-// The Day view's moon (Moon.dayInfo, worked out here): the shown day's phase as the Weather Icons
-// moon, how much of it is lit, when it rises and sets at the weather's place (when there is one),
+// The Day view's moon (Moon.dayInfo, worked out here): the shown day's phase as the chosen picture
+// (Weather Icons, outlined, emoji or drawn), how much of it is lit, when it rises and sets at the weather's place (when there is one),
 // and the next full or new moon. "Moon" as the card's title, like the weather card's "Weather".
 ColumnLayout {
 	id: panel
@@ -20,7 +20,8 @@ ColumnLayout {
 	// The day's start: the day passed can be the current time, ticking (the same day: no change).
 	readonly property double dayStart: new Date(day.getFullYear(), day.getMonth(), day.getDate()).getTime()
 	readonly property var info: active ? Moon.dayInfo(new Date(dayStart), latitude, longitude)
-		: { fraction: 0, glyph: 0, phaseKey: 'new', mainAt: null, next: null, riseSet: null }
+		: { fraction: 0, phase: 0, glyph: 0, phaseKey: 'new', mainAt: null, next: null, riseSet: null }
+	readonly property string moonStyle: plasmoid.configuration.dayMoonStyle || 'font'
 	readonly property real dimOpacity: appletConfig.darkTheme ? 0.75 : 0.9
 
 	spacing: Kirigami.Units.smallSpacing
@@ -76,12 +77,40 @@ ColumnLayout {
 		Layout.fillWidth: true
 		spacing: Kirigami.Units.largeSpacing
 
-		FontIcon {
+		// The picture as chosen in Settings > Views (dayMoonStyle).
+		Item {
 			Layout.alignment: Qt.AlignTop
 			Layout.preferredWidth: Kirigami.Units.iconSizes.large
 			Layout.preferredHeight: Kirigami.Units.iconSizes.large
-			source: "moon-" + panel.info.glyph
-			showOutline: false
+
+			FontIcon {
+				anchors.fill: parent
+				visible: panel.moonStyle === 'font' || panel.moonStyle === 'outline'
+				source: (panel.moonStyle === 'outline' ? "moon-alt-" : "moon-") + panel.info.glyph
+				showOutline: false
+			}
+			PlasmaComponents3.Label {
+				anchors.centerIn: parent
+				visible: panel.moonStyle === 'emoji'
+				textFormat: Text.PlainText
+				// fontconfig's emoji font: Qt's own fallback can pick an SVG-in-OpenType one (Twemoji,
+				// EmojiOne) that FreeType can't draw, so nothing shows.
+				font.family: "emoji"
+				font.pointSize: -1
+				font.pixelSize: Math.round(parent.height * 0.85)
+				// The 8 emoji by the glyph's age (0..27), so the main phases show on their own day.
+				text: ["\u{1F311}", "\u{1F312}", "\u{1F313}", "\u{1F314}", "\u{1F315}", "\u{1F316}", "\u{1F317}", "\u{1F318}"][Math.round(panel.info.glyph / 3.5) % 8]
+			}
+			Loader {
+				anchors.fill: parent
+				active: panel.moonStyle === 'drawn'
+				sourceComponent: MoonDisc {
+					// The main phases exactly on their own day (the noon age is up to half a day off).
+					phase: panel.info.mainAt ? panel.info.glyph / 28 : (panel.info.phase || 0)
+					southern: panel.latitude < 0
+					darkTheme: appletConfig.darkTheme
+				}
+			}
 		}
 
 		ColumnLayout {

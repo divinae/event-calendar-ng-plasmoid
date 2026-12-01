@@ -612,6 +612,10 @@
 			<!-- Off by default: the box takes room in the side column (and makes one without tasks or weather) -->
 			<default>false</default>
 		</entry>
+		<entry name="dayMoonStyle" type="String">
+			<!-- The moon's picture: 'font' (Weather Icons), 'outline' (Weather Icons, outlined), 'emoji', 'drawn' (MoonDisc) -->
+			<default>font</default>
+		</entry>
 		<entry name="dayShowTasks" type="bool">
 			<default>true</default>
 		</entry>

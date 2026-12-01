@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/divinae/plasma-applet-"
 "eventcalendar\n"
-"POT-Creation-Date: 2026-11-15 19:16+0100\n"
+"POT-Creation-Date: 2026-12-01 16:42+0100\n"
 "PO-Revision-Date: 2020-01-05 22:01+0300\n"
 "Last-Translator: aliger14 <aliger14@mail.ru>\n"
 "Language-Team: ru\n"
@@ -103,13 +103,11 @@ msgctxt "more events not shown in a month day cell"
 msgid "+%1"
 msgstr "+%1"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: %1 didn't accept the user name or password"
 msgstr "CalDAV: %1 не принял имя пользователя или пароль"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 #: ../contents/ui/calendars/GoogleCalendarManager.qml
 #: ../contents/ui/calendars/GoogleTasksManager.qml
 #: ../contents/ui/calendars/ICalManager.qml
@@ -117,38 +115,36 @@ msgstr "CalDAV: %1 не принял имя пользователя или па
 msgid "Could not connect"
 msgstr "Невозможно установить соединение"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: the password couldn't be read from the keyring"
 msgstr "CalDAV: не удалось прочитать пароль из связки ключей"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid ""
 "CalDAV needs Python modules: install them in Settings > Calendars > CalDAV"
 msgstr ""
 "Для CalDAV нужны модули Python: установите их в Настройки > Календари > "
 "CalDAV"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "The event was changed elsewhere meanwhile; it's loaded again"
 msgstr ""
 "Событие тем временем было изменено в другом месте; оно загружено заново"
 
+#: ../contents/ui/calendars/CalDAVHelper.qml
 #: ../contents/ui/calendars/CalDAVManager.qml
 #: ../contents/ui/calendars/CalDAVTasksManager.qml
 #: ../contents/ui/config/CalendarsCalDAV.qml
 msgid "Unknown error"
 msgstr "Неизвестная ошибка"
 
+#: ../contents/ui/calendars/CalDAVHelper.qml
 #: ../contents/ui/calendars/CalDAVManager.qml
 #: ../contents/ui/calendars/CalDAVTasksManager.qml
 msgid "CalDAV: %1"
 msgstr "CalDAV: %1"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: an unexpected answer"
 msgstr "CalDAV: неожиданный ответ"
 
@@ -2082,6 +2078,26 @@ msgstr "Далее (дневной вид)"
 #: ../contents/ui/config/ConfigViews.qml ../contents/ui/MoonPanel.qml
 msgid "Moon"
 msgstr "Луна"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Symbol"
+msgstr "Символ"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Outlined symbol"
+msgstr "Символ с контуром"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Emoji"
+msgstr "Эмодзи"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Drawn moon"
+msgstr "Нарисованная луна"
 
 #: ../contents/ui/config/ConfigViews.qml
 msgid "Up next shows"

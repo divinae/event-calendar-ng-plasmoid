@@ -326,6 +326,8 @@ KCM.SimpleKCM {
 	property var cfg_dayShowWeatherDefault
 	property var cfg_dayShowMoon
 	property var cfg_dayShowMoonDefault
+	property var cfg_dayMoonStyle
+	property var cfg_dayMoonStyleDefault
 	property var cfg_dayShowTasks
 	property var cfg_dayShowTasksDefault
 	property var cfg_dayAllDayTiles

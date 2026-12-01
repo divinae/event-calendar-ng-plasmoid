@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/divinae/plasma-applet-"
 "eventcalendar\n"
-"POT-Creation-Date: 2026-11-15 19:16+0100\n"
+"POT-Creation-Date: 2026-12-01 16:42+0100\n"
 "PO-Revision-Date: 2019-05-04 00:48-0400\n"
 "Last-Translator: Chris Darnell <chris@cedeel.com>\n"
 "Language-Team: Chris Darnell <chris@cedeel.com>\n"
@@ -100,13 +100,11 @@ msgctxt "more events not shown in a month day cell"
 msgid "+%1"
 msgstr "+%1"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: %1 didn't accept the user name or password"
 msgstr "CalDAV: %1 accepterede ikke brugernavnet eller adgangskoden"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 #: ../contents/ui/calendars/GoogleCalendarManager.qml
 #: ../contents/ui/calendars/GoogleTasksManager.qml
 #: ../contents/ui/calendars/ICalManager.qml
@@ -114,38 +112,36 @@ msgstr "CalDAV: %1 accepterede ikke brugernavnet eller adgangskoden"
 msgid "Could not connect"
 msgstr "Kunne ikke forbinde"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: the password couldn't be read from the keyring"
 msgstr "CalDAV: adgangskoden kunne ikke læses fra nøgleringen"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid ""
 "CalDAV needs Python modules: install them in Settings > Calendars > CalDAV"
 msgstr ""
 "CalDAV kræver Python-moduler: installer dem i Indstillinger > Kalendere > "
 "CalDAV"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "The event was changed elsewhere meanwhile; it's loaded again"
 msgstr ""
 "Begivenheden blev ændret et andet sted i mellemtiden; den er indlæst igen"
 
+#: ../contents/ui/calendars/CalDAVHelper.qml
 #: ../contents/ui/calendars/CalDAVManager.qml
 #: ../contents/ui/calendars/CalDAVTasksManager.qml
 #: ../contents/ui/config/CalendarsCalDAV.qml
 msgid "Unknown error"
 msgstr "Ukendt fejl"
 
+#: ../contents/ui/calendars/CalDAVHelper.qml
 #: ../contents/ui/calendars/CalDAVManager.qml
 #: ../contents/ui/calendars/CalDAVTasksManager.qml
 msgid "CalDAV: %1"
 msgstr "CalDAV: %1"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: an unexpected answer"
 msgstr "CalDAV: et uventet svar"
 
@@ -2052,6 +2048,26 @@ msgstr "Næste (dagvisning)"
 #: ../contents/ui/config/ConfigViews.qml ../contents/ui/MoonPanel.qml
 msgid "Moon"
 msgstr "Måne"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Symbol"
+msgstr "Symbol"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Outlined symbol"
+msgstr "Symbol med omrids"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Emoji"
+msgstr "Emoji"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Drawn moon"
+msgstr "Tegnet måne"
 
 #: ../contents/ui/config/ConfigViews.qml
 msgid "Up next shows"

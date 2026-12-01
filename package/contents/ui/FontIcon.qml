@@ -63,6 +63,12 @@ Item {
 		if (moon) {
 			return String.fromCharCode(0xf095 + Number(moon[1]) % 28)
 		}
+		// Outlined: moon-alt-0 (new, wi-moon-alt-new) .. moon-alt-27 (wi-moon-alt-waning-crescent-6).
+		var moonAlt = /^moon-alt-(\d+)$/.exec(name)
+		if (moonAlt) {
+			var age = Number(moonAlt[1]) % 28
+			return String.fromCharCode(age === 0 ? 0xf0eb : 0xf0d0 + age - 1)
+		}
 		return codeByName[name]
 	}
 
