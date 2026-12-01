@@ -259,7 +259,7 @@ function sunRiseSet(day, lat, lon) {
 // The moon on day (local): {
 //   phaseKey: 'new' | 'waxingCrescent' | 'firstQuarter' | 'waxingGibbous' | 'full' | 'waningGibbous'
 //     | 'lastQuarter' | 'waningCrescent' (a main phase only on the day it happens, mainAt its time),
-//   fraction: lit at noon (0..1), glyph: 0..27 (the Weather Icons moon, 0 new, 14 full),
+//   fraction: lit at noon (0..1), phase: its age at noon (0 new, 0.5 full .. 1), glyph: 0..27 (the Weather Icons moon, 0 new, 14 full),
 //   next: { key: 'full' | 'new', at } the next full or new moon after the day,
 //   riseSet: riseSet(...) with a place (latitude and longitude numbers), else null }
 function dayInfo(day, lat, lon) {
@@ -269,6 +269,7 @@ function dayInfo(day, lat, lon) {
 	var lit = illumination(noon)
 	var info = {
 		fraction: lit.fraction,
+		phase: lit.phase,
 		// Within its named phase's glyphs (1-6, 8-13, 15-20, 22-27): the main phases' own (0, 7, 14,
 		// 21) only on their day, below.
 		glyph: Math.min(Math.floor(lit.phase * 4) * 7 + 6, Math.max(Math.floor(lit.phase * 4) * 7 + 1, Math.round(lit.phase * 28))),

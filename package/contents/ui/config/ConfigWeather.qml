@@ -283,7 +283,7 @@ ConfigPage {
 
 		//--- The Weather panel's hourly chart (Day view)
 		FormCard.FormHeader {
-			title: i18n("Forecast chart")
+			title: i18n("Chart")
 		}
 		FormCard.FormCard {
 			FormConfigCombo {
@@ -315,6 +315,22 @@ ConfigPage {
 				text: i18n("Rain amounts")
 				description: i18n("The total under the chart, the amounts at the heaviest hours")
 				configKey: 'weatherChartRainAmounts'
+			}
+		}
+
+		//--- The Weather panel's next days (Day view and Agenda)
+		FormCard.FormHeader {
+			title: i18n("Forecast")
+		}
+		FormCard.FormCard {
+			// Fancy: the days as columns, a menu above them for the rain, snow or wind.
+			FormConfigCombo {
+				text: i18n("Style")
+				configKey: 'weatherForecastStyle'
+				model: [
+					{ value: 'simple', text: i18n("Simple") },
+					{ value: 'fancy', text: i18n("Fancy") },
+				]
 			}
 		}
 	}

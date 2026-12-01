@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/divinae/plasma-applet-eventcalendar\n"
-"POT-Creation-Date: 2026-11-15 19:16+0100\n"
+"POT-Creation-Date: 2026-12-01 17:37+0100\n"
 "PO-Revision-Date: 2020-11-12 19:45+0100\n"
 "Last-Translator: Guido Mazzone <guido.mazzone93@outlook.it>\n"
 "Language-Team: Italian <guido.mazzone93@outlook.it>\n"
@@ -88,35 +88,35 @@ msgctxt "more events not shown in a month day cell"
 msgid "+%1"
 msgstr "+%1"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: %1 didn't accept the user name or password"
 msgstr "CalDAV: %1 non ha accettato il nome utente o la password"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml ../contents/ui/calendars/GoogleCalendarManager.qml ../contents/ui/calendars/GoogleTasksManager.qml ../contents/ui/calendars/ICalManager.qml ../contents/ui/calendars/TickTickTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml ../contents/ui/calendars/GoogleCalendarManager.qml ../contents/ui/calendars/GoogleTasksManager.qml ../contents/ui/calendars/ICalManager.qml ../contents/ui/calendars/TickTickTasksManager.qml
 msgid "Could not connect"
 msgstr "Impossibile connettersi"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: the password couldn't be read from the keyring"
 msgstr "CalDAV: impossibile leggere la password dal portachiavi"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV needs Python modules: install them in Settings > Calendars > CalDAV"
 msgstr "CalDAV ha bisogno di moduli Python: installali in Impostazioni > Calendari > CalDAV"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "The event was changed elsewhere meanwhile; it's loaded again"
 msgstr "L'evento è stato modificato altrove nel frattempo; è stato ricaricato"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml ../contents/ui/config/CalendarsCalDAV.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml ../contents/ui/config/CalendarsCalDAV.qml
 msgid "Unknown error"
 msgstr "Errore sconosciuto"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
 msgid "CalDAV: %1"
 msgstr "CalDAV: %1"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: an unexpected answer"
 msgstr "CalDAV: una risposta inattesa"
 
@@ -1697,6 +1697,26 @@ msgid "Moon"
 msgstr "Luna"
 
 #: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Symbol"
+msgstr "Simbolo"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Outlined symbol"
+msgstr "Simbolo con contorno"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Emoji"
+msgstr "Emoji"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Drawn moon"
+msgstr "Luna disegnata"
+
+#: ../contents/ui/config/ConfigViews.qml
 msgid "Up next shows"
 msgstr "Prossimi mostra"
 
@@ -1920,8 +1940,8 @@ msgid "None"
 msgstr "Nessuno"
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid "Forecast chart"
-msgstr "Grafico delle previsioni"
+msgid "Chart"
+msgstr "Grafico"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Simple"
@@ -1958,6 +1978,10 @@ msgstr "Quantità di pioggia"
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "The total under the chart, the amounts at the heaviest hours"
 msgstr "Il totale sotto il grafico, le quantità nelle ore più piovose"
+
+#: ../contents/ui/config/ConfigWeather.qml
+msgid "Forecast"
+msgstr "Previsioni"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Not signed in to this Google account. Sign in again."
@@ -3002,6 +3026,36 @@ msgstr "ddd d MMM"
 #: ../contents/ui/FindTimeView.qml
 msgid "Next day"
 msgstr "Giorno successivo"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Snow (in)"
+msgstr "Neve (in)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Snow (cm)"
+msgstr "Neve (cm)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Wind (mph)"
+msgstr "Vento (mph)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Wind (km/h)"
+msgstr "Vento (km/h)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Rain (%)"
+msgstr "Precipitazioni (%)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Rain (mm)"
+msgstr "Precipitazioni (mm)"
 
 #: ../contents/ui/GoToDateView.qml
 msgid "Go to Date"
@@ -4419,6 +4473,9 @@ msgstr "Nessun altro evento oggi"
 msgctxt "%1 = Home, Office, ..."
 msgid "Working location: %1"
 msgstr "Luogo di lavoro: %1"
+
+#~ msgid "Forecast chart"
+#~ msgstr "Grafico delle previsioni"
 
 #~ msgid "Couldn't search Google Calendar"
 #~ msgstr "Impossibile cercare in Google Calendar"

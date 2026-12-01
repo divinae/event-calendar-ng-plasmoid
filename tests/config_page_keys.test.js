@@ -18,6 +18,7 @@ const widgetState = [
 	'mutedEventKeys', // Mute Notifications, per event
 	'clockHiddenCalendarIds', // The popup's calendar menu
 	'notificationsSent', // Sent event notifications, written each minute (UpcomingEvents)
+	'weatherForecastMetric', // The Weather panel's Forecast menu
 ]
 
 const missing = keys.filter(k => !page.includes(`property var cfg_${k}\n`))

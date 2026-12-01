@@ -308,6 +308,8 @@ KCM.SimpleKCM {
 	property var cfg_weatherIconBackgroundDefault
 	property var cfg_weatherChartStyle
 	property var cfg_weatherChartStyleDefault
+	property var cfg_weatherForecastStyle
+	property var cfg_weatherForecastStyleDefault
 	property var cfg_weatherChartLargeIcons
 	property var cfg_weatherChartLargeIconsDefault
 	property var cfg_weatherChartRainAmounts
@@ -326,6 +328,8 @@ KCM.SimpleKCM {
 	property var cfg_dayShowWeatherDefault
 	property var cfg_dayShowMoon
 	property var cfg_dayShowMoonDefault
+	property var cfg_dayMoonStyle
+	property var cfg_dayMoonStyleDefault
 	property var cfg_dayShowTasks
 	property var cfg_dayShowTasksDefault
 	property var cfg_dayAllDayTiles

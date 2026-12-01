@@ -54,6 +54,9 @@ function getRainUnits(config) {
 			text: 'Clear', // Word/Short description (the "Weather Text" shown in the agenda)
 			description: 'clear sky',  // Sentence (shown in the tooltip)
 			notes: 'Morning: 13°\nEvening: 5°', // Tooltip subtext (Optional)
+			pop: 0.8, // The chance of rain, 0..1 (Optional; the Forecast's columns)
+			snow: 1.5, // Snow in cm (Optional)
+			wind: 31, // The strongest wind, km/h (mph for imperial) (Optional)
 		},
 		...
 	]

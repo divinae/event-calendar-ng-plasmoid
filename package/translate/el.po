@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/divinae/plasma-applet-"
 "eventcalendar\n"
-"POT-Creation-Date: 2026-11-15 19:16+0100\n"
+"POT-Creation-Date: 2026-12-01 17:37+0100\n"
 "PO-Revision-Date: 2018-06-07 01:37+0300\n"
 "Last-Translator: Chris P <skylin@protonmail.com>\n"
 "Language-Team: Chris P <skylin@protonmail.com>\n"
@@ -100,13 +100,11 @@ msgctxt "more events not shown in a month day cell"
 msgid "+%1"
 msgstr "+%1"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: %1 didn't accept the user name or password"
 msgstr "CalDAV: Το %1 δεν αποδέχτηκε το όνομα χρήστη ή τον κωδικό πρόσβασης"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 #: ../contents/ui/calendars/GoogleCalendarManager.qml
 #: ../contents/ui/calendars/GoogleTasksManager.qml
 #: ../contents/ui/calendars/ICalManager.qml
@@ -114,37 +112,35 @@ msgstr "CalDAV: Το %1 δεν αποδέχτηκε το όνομα χρήστη
 msgid "Could not connect"
 msgstr "Αδυναμία σύνδεσης"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: the password couldn't be read from the keyring"
 msgstr "CalDAV: ο κωδικός δεν ήταν δυνατό να διαβαστεί από τη θήκη κλειδιών"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid ""
 "CalDAV needs Python modules: install them in Settings > Calendars > CalDAV"
 msgstr ""
 "Το CalDAV χρειάζεται αρθρώματα Python: εγκαταστήστε τα στις Ρυθμίσεις > "
 "Ημερολόγια > CalDAV"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "The event was changed elsewhere meanwhile; it's loaded again"
 msgstr "Το συμβάν άλλαξε στο μεταξύ από αλλού· φορτώθηκε ξανά"
 
+#: ../contents/ui/calendars/CalDAVHelper.qml
 #: ../contents/ui/calendars/CalDAVManager.qml
 #: ../contents/ui/calendars/CalDAVTasksManager.qml
 #: ../contents/ui/config/CalendarsCalDAV.qml
 msgid "Unknown error"
 msgstr "Άγνωστο σφάλμα"
 
+#: ../contents/ui/calendars/CalDAVHelper.qml
 #: ../contents/ui/calendars/CalDAVManager.qml
 #: ../contents/ui/calendars/CalDAVTasksManager.qml
 msgid "CalDAV: %1"
 msgstr "CalDAV: %1"
 
-#: ../contents/ui/calendars/CalDAVManager.qml
-#: ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: an unexpected answer"
 msgstr "CalDAV: μια μη αναμενόμενη απάντηση"
 
@@ -2100,6 +2096,26 @@ msgid "Moon"
 msgstr "Σελήνη"
 
 #: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Symbol"
+msgstr "Σύμβολο"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Outlined symbol"
+msgstr "Σύμβολο με περίγραμμα"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Emoji"
+msgstr "Emoji"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Drawn moon"
+msgstr "Σχεδιασμένη σελήνη"
+
+#: ../contents/ui/config/ConfigViews.qml
 msgid "Up next shows"
 msgstr "Τα επόμενα δείχνουν"
 
@@ -2364,8 +2380,8 @@ msgid "None"
 msgstr "Κανένα"
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid "Forecast chart"
-msgstr "Γράφημα πρόγνωσης"
+msgid "Chart"
+msgstr "Διάγραμμα"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Simple"
@@ -2402,6 +2418,10 @@ msgstr "Ποσότητες βροχής"
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "The total under the chart, the amounts at the heaviest hours"
 msgstr "Το σύνολο κάτω από το γράφημα, οι ποσότητες στις πιο βροχερές ώρες"
+
+#: ../contents/ui/config/ConfigWeather.qml
+msgid "Forecast"
+msgstr "Πρόγνωση"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Not signed in to this Google account. Sign in again."
@@ -3478,6 +3498,36 @@ msgstr "ddd d MMM"
 #: ../contents/ui/FindTimeView.qml
 msgid "Next day"
 msgstr "Επόμενη ημέρα"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Snow (in)"
+msgstr "Χιόνι (in)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Snow (cm)"
+msgstr "Χιόνι (cm)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Wind (mph)"
+msgstr "Άνεμος (mph)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Wind (km/h)"
+msgstr "Άνεμος (km/h)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Rain (%)"
+msgstr "Υετός (%)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Rain (mm)"
+msgstr "Υετός (mm)"
 
 #: ../contents/ui/GoToDateView.qml
 msgid "Go to Date"
@@ -4941,6 +4991,9 @@ msgstr "Δεν υπάρχουν άλλα γεγονότα σήμερα"
 msgctxt "%1 = Home, Office, ..."
 msgid "Working location: %1"
 msgstr "Τοποθεσία εργασίας: %1"
+
+#~ msgid "Forecast chart"
+#~ msgstr "Γράφημα πρόγνωσης"
 
 #~ msgid "Couldn't search Google Calendar"
 #~ msgstr "Αδυναμία αναζήτησης στο Ημερολόγιο Google"
