@@ -54,7 +54,8 @@ ColumnLayout {
 			: units === 'imperial' ? i18nc("weather forecast bars", "Rain (in)") : i18nc("weather forecast bars", "Rain (mm)")
 		}
 	}
-	// A day's value under its bar: whole numbers, the snow and the rain amount with one decimal below 10.
+	// A day's value under its bar: whole numbers, the snow and the rain amount with one decimal below 10,
+	// the rain in inches with two below 1.
 	function valueText(day) {
 		var value = ForecastChart.dayValue(day, metric, asChance)
 		var rainAmount = metric === 'rain' && !asChance

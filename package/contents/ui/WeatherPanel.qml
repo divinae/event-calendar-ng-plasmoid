@@ -907,8 +907,8 @@ ColumnLayout {
 		}
 	}
 	// Where they fit (the settled room too: the columns or the rows), their plot shrunk to the room.
-	readonly property bool forecastFancy: nextDaysWanted && plasmoid.configuration.weatherForecastStyle === 'fancy'
-		&& forecastRoom >= forecastColumns.minimumHeight
+	readonly property bool forecastFancyWanted: nextDaysWanted && plasmoid.configuration.weatherForecastStyle === 'fancy'
+	readonly property bool forecastFancy: forecastFancyWanted && forecastRoom >= forecastColumns.minimumHeight
 	SectionDivider {
 		visible: panel.nextDaysWanted
 	}
@@ -923,7 +923,7 @@ ColumnLayout {
 			visible: panel.forecastFancy
 			Layout.fillWidth: true
 			// Not tied to visible: minimumHeight (the menu's row) depends on days, and visible on minimumHeight.
-			days: panel.nextDaysWanted && plasmoid.configuration.weatherForecastStyle === 'fancy' ? panel.nextDays : []
+			days: panel.forecastFancyWanted ? panel.nextDays : []
 			largeIcons: panel.largeIcons
 			availableHeight: panel.forecastRoom
 		}
