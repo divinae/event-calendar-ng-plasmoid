@@ -922,7 +922,8 @@ ColumnLayout {
 			id: forecastColumns
 			visible: panel.forecastFancy
 			Layout.fillWidth: true
-			days: visible ? panel.nextDays : []
+			// Not tied to visible: minimumHeight (the menu's row) depends on days, and visible on minimumHeight.
+			days: panel.nextDaysWanted && plasmoid.configuration.weatherForecastStyle === 'fancy' ? panel.nextDays : []
 			largeIcons: panel.largeIcons
 			availableHeight: panel.forecastRoom
 		}
