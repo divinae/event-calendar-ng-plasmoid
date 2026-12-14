@@ -105,7 +105,7 @@ function testSerializesAccountWithoutRecursiveApiPayloadsOrSecrets() {
 		accessRole: 'owner',
 		primary: true,
 		timeZone: 'Etc/UTC',
-		defaultReminders: [{ method: 'popup', minutes: 10 }],
+		defaultReminders: [{ method: 'popup', minutes: 10 }, { method: 'email', minutes: 30, extra: 1 }, { method: 'popup' }, null],
 		conferenceProperties: { allowedConferenceSolutionTypes: ['hangoutsMeet', { bad: true }], extra: { nested: 1 } },
 	}
 	calendar.self = calendar
@@ -157,6 +157,7 @@ function testSerializesAccountWithoutRecursiveApiPayloadsOrSecrets() {
 		accessRole: 'owner',
 		primary: true,
 		timeZone: 'Etc/UTC',
+		defaultReminders: [{ method: 'popup', minutes: 10 }, { method: 'email', minutes: 30 }],
 		conferenceProperties: { allowedConferenceSolutionTypes: ['hangoutsMeet'] },
 	}])
 	assert.deepStrictEqual(serialized.tasklistList, [{
