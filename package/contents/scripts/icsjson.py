@@ -352,18 +352,15 @@ def validate_remote_host(parsed_url):
 	if not hostname:
 		raise ValueError("Remote calendar URL is missing a hostname")
 
+	# Private addresses are allowed, as in CalDAV: self-hosted feeds behind split DNS resolve to them.
 	for family, _, _, _, sockaddr in socket.getaddrinfo(hostname, None):
-		address = sockaddr[0]
-		ip = ipaddress.ip_address(address)
-		if (
-			ip.is_private
-			or ip.is_loopback
-			or ip.is_link_local
-			or ip.is_multicast
-			or ip.is_reserved
-			or ip.is_unspecified
-		):
-			raise ValueError("Refusing remote calendar URL that resolves to a local/private address")
+		ip = ipaddress.ip_address(sockaddr[0].split("%", 1)[0])
+		if ip.version == 6 and ip.ipv4_mapped is not None:
+			ip = ip.ipv4_mapped
+		if ip.is_loopback:
+			continue  # ::1 also counts as reserved
+		if ip.is_link_local or ip.is_multicast or ip.is_reserved or ip.is_unspecified:
+			raise ValueError("Refusing remote calendar URL that resolves to a link-local, multicast or reserved address")
 
 
 def parse_calendar_url(raw_url):

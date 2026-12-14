@@ -283,6 +283,23 @@ class IcsJsonTests(unittest.TestCase):
 			with self.assertRaises(ValueError):
 				icsjson.read_import_file(str(pathlib.Path(folder) / "missing.ics"))
 
+	def test_remote_hosts_on_the_lan_are_allowed_link_local_and_reserved_are_not(self):
+		def resolving_to(address):
+			family = 10 if ":" in address else 2
+			return mock.patch.object(
+				icsjson.socket, "getaddrinfo",
+				return_value=[(family, 1, 6, "", (address, 0))],
+			)
+
+		for address in ("172.16.0.10", "fd00::1", "127.0.0.1", "::1", "192.0.2.10"):
+			with self.subTest(address=address), resolving_to(address):
+				parsed = icsjson.parse_calendar_url("https://calendar.example.lan/feed.ics")
+				self.assertEqual(parsed.hostname, "calendar.example.lan")
+		for address in ("169.254.169.254", "fe80::1%2", "::ffff:169.254.169.254", "224.0.0.1", "0.0.0.0", "240.0.0.1"):
+			with self.subTest(address=address), resolving_to(address):
+				with self.assertRaises(ValueError):
+					icsjson.parse_calendar_url("http://calendar.example.lan/feed.ics")
+
 	def test_events_command_prints_raw_events(self):
 		with tempfile.TemporaryDirectory() as folder:
 			path = pathlib.Path(folder) / "invite.ics"
