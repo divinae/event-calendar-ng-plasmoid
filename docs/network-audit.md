@@ -16,7 +16,7 @@ connection is either a service you configured or a link you click.
 | Google sign-in | `accounts.google.com`, `oauth2.googleapis.com/token` | Signing in and refreshing the token | Login and token exchange. |
 | TickTick / Dida365 | `api.ticktick.com`, `api.dida365.com` | Only with a TickTick account set up | Reads and changes tasks. |
 | CalDAV | The server you entered | Only if configured | Reads and writes calendars. Plain `http` is allowed only for local or private addresses (`scripts/caldav.py`). |
-| iCal subscriptions | The URL you entered | Only if configured | A download only. Refused if it points to a local or private address (`scripts/icsjson.py`). |
+| iCal subscriptions | The URL you entered | Only if configured | A download only. Hosts on your network or this computer are allowed; refused if it points to a link-local, multicast or reserved address (`scripts/icsjson.py`). |
 | Weather: Open-Meteo (default provider) | `api.open-meteo.com`, `geocoding-api.open-meteo.com` | At each weather refresh, and the city search in settings | Your configured coordinates, units and language. The search sends the city name you type. |
 | Weather: OpenWeatherMap | `api.openweathermap.org` | Only if selected | City id or coordinates, units, language and your app id. |
 | Weather: Environment Canada | `dd.weatheroffice.ec.gc.ca`, `weather.gc.ca` | Only if selected | City id. Over plain http. |
