@@ -177,7 +177,7 @@ dependencies below on Debian/Ubuntu, Arch and Fedora.
 - Plasma 6 (Qt 6 and KDE Frameworks 6)
 - `python3`
 - KNotifications QML module (`org.kde.notification`; Debian/Ubuntu:
-  `qml6-module-org-kde-notification`, Arch: `knotifications`, Fedora: `kf6-knotifications`)
+  `qml6-module-org-kde-notifications`, Arch: `knotifications`, Fedora: `kf6-knotifications`)
 - Kirigami Addons (settings pages)
 - `secret-tool` (libsecret) or KWallet, for storing Google and TickTick tokens and CalDAV passwords in the keyring
 
