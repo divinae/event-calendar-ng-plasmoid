@@ -121,4 +121,16 @@ assert.ok(
 	'EventModel must not create Google managers before stored refresh tokens have loaded'
 )
 
+assert.ok(
+	source.includes('callback(String(data.error), "")')
+		&& source.includes('callback("The secret storage helper did not start.", "")'),
+	'GoogleAccountsStore must tell a keyring error (locked, not up yet) from a definite not-found'
+)
+
+assert.ok(
+	source.includes('onTriggered: store.retryStoredSecrets()')
+		&& source.includes('if (!failed || !accountsNeedStoredSecretLoad(accounts))'),
+	'GoogleAccountsStore must read secrets again when the keyring answers late (KWallet unlocked after login)'
+)
+
 console.log('PASS google_account_store_serialization')

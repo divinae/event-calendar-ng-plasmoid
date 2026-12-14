@@ -39,6 +39,19 @@ Item {
 		id: secretExec
 	}
 
+	// At login the keyring (KWallet / Secret Service) may answer only a while after the widget
+	// starts: secrets that couldn't be read are read again (as TickTickAccountsStore and the CalDAV
+	// helper do), else the accounts stay without a token, and so without events, until the
+	// settings are applied again.
+	readonly property var secretRetryDelays: [5000, 15000, 60000, 300000]
+	property int secretRetryCount: 0
+	property int secretLoadGeneration: 0 // Bumped by loadAccounts: a stale load's result is dropped
+	Timer {
+		id: secretRetryTimer
+		repeat: false
+		onTriggered: store.retryStoredSecrets()
+	}
+
 	Component.onCompleted: {
 		if (!configBridge) {
 			configBridge = ConfigUtils.findBridge(store)
@@ -109,10 +122,57 @@ Item {
 				serialize()
 			})
 		}
-		loadStoredSecrets(function() {
-			secretsLoaded = true
+		secretRetryTimer.stop()
+		secretRetryCount = 0
+		var generation = ++secretLoadGeneration
+		loadStoredSecrets(function(failed) {
+			if (generation === secretLoadGeneration) {
+				storedSecretsRead(failed)
+			}
 		})
 		ensureActiveAccount()
+	}
+
+	// A read of the stored secrets finished, failed: how many couldn't be read. A failure only
+	// counts while an account still lacks its secrets: loadAccounts runs again on every settings
+	// change, with the tokens already kept in memory, and a locked keyring then changes nothing.
+	// While the first retries wait, secretsLoaded stays false (as in TickTickAccountsStore): the
+	// accounts aren't fetched yet, and the event cache keeps their calendars shown
+	// (EventModel.settleCachedCalendars drops those of accounts that can't be fetched once
+	// secretsLoaded is true). After them (the keyring may stay locked: the user dismissed KWallet's
+	// prompt) secretsLoaded goes true as before (the accounts whose tokens were read are fetched,
+	// the others' cached events go) and it's tried again every 5 minutes.
+	function storedSecretsRead(failed) {
+		if (!failed || !accountsNeedStoredSecretLoad(accounts)) {
+			secretRetryTimer.stop()
+			secretRetryCount = 0
+			secretsLoaded = true
+			return
+		}
+		var delay = secretRetryDelays[Math.min(secretRetryCount, secretRetryDelays.length - 1)]
+		secretRetryCount += 1
+		logger.log('Could not read ' + failed + ' Google account secret(s) from the keyring, trying again in ' + Math.round(delay / 1000) + ' s')
+		secretRetryTimer.interval = delay
+		secretRetryTimer.restart()
+		secretsLoaded = secretRetryCount >= secretRetryDelays.length
+	}
+
+	function retryStoredSecrets() {
+		var generation = secretLoadGeneration
+		var wasLoaded = secretsLoaded
+		var fetchableBefore = accounts.filter(accountCanFetch).length
+		loadStoredSecrets(function(failed) {
+			if (generation !== secretLoadGeneration) {
+				return
+			}
+			storedSecretsRead(failed)
+			// secretsLoaded was already true (a retry after the wait): the tokens were set in place
+			// (updateAccountSecret), which fetchableAccounts doesn't follow. A new array makes it,
+			// and EventModel (onAccountsChanged) fetches again.
+			if (wasLoaded && accounts.filter(accountCanFetch).length !== fetchableBefore) {
+				accounts = accounts.slice()
+			}
+		})
 	}
 
 	function readConfig(key, fallback) {
@@ -848,7 +908,7 @@ Item {
 				port: payload && payload.port ? payload.port : 0,
 			})
 			if (err) {
-				callback(null, "")
+				callback("The secret storage helper did not start.", "")
 				return
 			}
 			Requests.getJSON({
@@ -866,7 +926,15 @@ Item {
 					found: !!(data && data.found),
 					length: value.length,
 				})
-				callback(null, value)
+				if (value) {
+					callback(null, value)
+				} else if (readErr || !data || typeof data !== "object") {
+					callback("Could not read the secret.", "")
+				} else if (data.error) {
+					callback(String(data.error), "") // Locked or not up yet: not a definite not-found
+				} else {
+					callback(null, "") // Not found
+				}
 			})
 		})
 	}
@@ -925,10 +993,14 @@ Item {
 			return
 		}
 		var pending = 0
-		function secretLoaded() {
+		var failed = 0
+		function secretLoaded(err) {
+			if (err) {
+				failed += 1
+			}
 			pending -= 1
 			if (pending === 0 && typeof callback === "function") {
-				callback()
+				callback(failed)
 			}
 		}
 		for (var i = 0; i < accounts.length; i++) {
@@ -941,7 +1013,7 @@ Item {
 							refreshToken: refreshToken,
 						})
 					}
-					secretLoaded()
+					secretLoaded(err)
 				})
 				loadSessionClientSecret(accountId, function(err, sessionClientSecret) {
 					var account = getAccount(accountId)
@@ -950,7 +1022,7 @@ Item {
 							sessionClientSecret: sessionClientSecret,
 						})
 					}
-					secretLoaded()
+					secretLoaded(err)
 				})
 			})(accounts[i].id)
 		}

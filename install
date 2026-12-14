@@ -231,7 +231,7 @@ install_requirements() {
             packages_to_install=("kpackagetool6")
             qdbus_package="qt6-tools-dev-tools"
             core_packages=(
-                "qml6-module-org-kde-notification"
+                "qml6-module-org-kde-notifications"
                 "python3"
                 "libsecret-tools"
                 "libcanberra0"
