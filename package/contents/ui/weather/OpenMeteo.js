@@ -79,9 +79,10 @@ function forecastUrl(config) {
 	url += '&current=temperature_2m,weather_code,is_day'
 	url += '&hourly=temperature_2m,weather_code,precipitation,is_day'
 	url += '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum'
+	url += ',precipitation_probability_max,snowfall_sum,wind_speed_10m_max'
 	url += '&timezone=auto&forecast_days=14'
 	if (config.weatherUnits === 'imperial') {
-		url += '&temperature_unit=fahrenheit&precipitation_unit=inch'
+		url += '&temperature_unit=fahrenheit&precipitation_unit=inch&wind_speed_unit=mph'
 	}
 	return url
 }
@@ -120,11 +121,22 @@ function updateDailyWeather(config, callback) {
 				text: info.text,
 				description: info.text,
 				precipitation: precipitation,
+				// The Forecast's columns (Settings > Weather > Forecast > Fancy): the chance of rain, the
+				// snow in cm (inches asked for imperial) and the strongest wind.
+				pop: optional(daily.precipitation_probability_max, i, 0.01),
+				snow: optional(daily.snowfall_sum, i, units === 'imperial' ? 2.54 : 1),
+				wind: optional(daily.wind_speed_10m_max, i, 1),
 				notes: precipitation > 0 ? 'Precipitation: ' + precipitation + ' ' + precipitationUnit : '',
 			})
 		}
 		callback(null, { list: list, current: currentData(data, units) }, xhr, receivedAt)
 	})
+}
+
+// A daily value times factor, undefined when the answer has none.
+function optional(values, i, factor) {
+	var value = values ? values[i] : null
+	return typeof value === 'number' && isFinite(value) ? value * factor : undefined
 }
 
 function updateHourlyWeather(config, callback) {

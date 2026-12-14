@@ -346,6 +346,18 @@ ConfigPage {
 				}
 			}
 			FormCard.FormDelegateSeparator {}
+			FormConfigCombo {
+				text: i18n("Moon")
+				configKey: 'dayMoonStyle'
+				enabled: page.configBridge.read('dayShowMoon', false) === true
+				model: [
+					{ value: 'font', text: i18nc("moon picture", "Symbol") },
+					{ value: 'outline', text: i18nc("moon picture", "Outlined symbol") },
+					{ value: 'emoji', text: i18nc("moon picture", "Emoji") },
+					{ value: 'drawn', text: i18nc("moon picture", "Drawn moon") },
+				]
+			}
+			FormCard.FormDelegateSeparator {}
 			FormConfigSpin {
 				label: i18n("Up next shows")
 				hint: i18n("The days after the shown one; later ones under \"Show more\"")

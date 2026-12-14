@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/divinae/plasma-applet-eventcalendar\n"
-"POT-Creation-Date: 2026-11-15 19:16+0100\n"
+"POT-Creation-Date: 2026-12-01 17:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: yamato kobayashi <Kb_yamato@protonmail.com>\n"
 "Language-Team: \n"
@@ -88,35 +88,35 @@ msgctxt "more events not shown in a month day cell"
 msgid "+%1"
 msgstr "+%1"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: %1 didn't accept the user name or password"
 msgstr "CalDAV: %1 がユーザー名またはパスワードを受け付けませんでした"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml ../contents/ui/calendars/GoogleCalendarManager.qml ../contents/ui/calendars/GoogleTasksManager.qml ../contents/ui/calendars/ICalManager.qml ../contents/ui/calendars/TickTickTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml ../contents/ui/calendars/GoogleCalendarManager.qml ../contents/ui/calendars/GoogleTasksManager.qml ../contents/ui/calendars/ICalManager.qml ../contents/ui/calendars/TickTickTasksManager.qml
 msgid "Could not connect"
 msgstr "接続できませんでした"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: the password couldn't be read from the keyring"
 msgstr "CalDAV: キーリングからパスワードを読み取れませんでした"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV needs Python modules: install them in Settings > Calendars > CalDAV"
 msgstr "CalDAV には Python モジュールが必要です: 設定 > カレンダー > CalDAV でインストールしてください"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "The event was changed elsewhere meanwhile; it's loaded again"
 msgstr "この予定はその間に別の場所で変更されたため、再読み込みしました"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml ../contents/ui/config/CalendarsCalDAV.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml ../contents/ui/config/CalendarsCalDAV.qml
 msgid "Unknown error"
 msgstr "不明なエラー"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
 msgid "CalDAV: %1"
 msgstr "CalDAV: %1"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: an unexpected answer"
 msgstr "CalDAV: 予期しない応答"
 
@@ -1689,6 +1689,26 @@ msgid "Moon"
 msgstr "月"
 
 #: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Symbol"
+msgstr "記号"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Outlined symbol"
+msgstr "輪郭付きの記号"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Emoji"
+msgstr "絵文字"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Drawn moon"
+msgstr "描画された月"
+
+#: ../contents/ui/config/ConfigViews.qml
 msgid "Up next shows"
 msgstr "次の予定の表示期間"
 
@@ -1911,8 +1931,8 @@ msgid "None"
 msgstr "なし"
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid "Forecast chart"
-msgstr "予報グラフ"
+msgid "Chart"
+msgstr "グラフ"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Simple"
@@ -1949,6 +1969,10 @@ msgstr "降水量"
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "The total under the chart, the amounts at the heaviest hours"
 msgstr "グラフの下に合計、雨の多い時間に量を表示"
+
+#: ../contents/ui/config/ConfigWeather.qml
+msgid "Forecast"
+msgstr "予報"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Not signed in to this Google account. Sign in again."
@@ -2980,6 +3004,36 @@ msgstr "M月 d日 (ddd)"
 #: ../contents/ui/FindTimeView.qml
 msgid "Next day"
 msgstr "次の日"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Snow (in)"
+msgstr "降雪 (in)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Snow (cm)"
+msgstr "降雪 (cm)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Wind (mph)"
+msgstr "風速 (mph)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Wind (km/h)"
+msgstr "風速 (km/h)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Rain (%)"
+msgstr "降水確率 (%)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Rain (mm)"
+msgstr "降水量 (mm)"
 
 #: ../contents/ui/GoToDateView.qml
 msgid "Go to Date"
@@ -4369,6 +4423,9 @@ msgstr "今日はこれ以上予定がありません"
 msgctxt "%1 = Home, Office, ..."
 msgid "Working location: %1"
 msgstr "勤務場所: %1"
+
+#~ msgid "Forecast chart"
+#~ msgstr "予報グラフ"
 
 #~ msgid "Couldn't search Google Calendar"
 #~ msgstr "Google Calendar を検索できませんでした"

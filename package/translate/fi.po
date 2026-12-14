@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/divinae/plasma-applet-eventcalendar\n"
-"POT-Creation-Date: 2026-11-15 19:16+0100\n"
+"POT-Creation-Date: 2026-12-01 17:37+0100\n"
 "PO-Revision-Date: 2022-03-21 23:40+ZONE\n"
 "Last-Translator: Ilpo Kantonen <ilpo@iki.fi>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -91,35 +91,35 @@ msgctxt "more events not shown in a month day cell"
 msgid "+%1"
 msgstr "+%1"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: %1 didn't accept the user name or password"
 msgstr "CalDAV: %1 ei hyväksynyt käyttäjänimeä tai salasanaa"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml ../contents/ui/calendars/GoogleCalendarManager.qml ../contents/ui/calendars/GoogleTasksManager.qml ../contents/ui/calendars/ICalManager.qml ../contents/ui/calendars/TickTickTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml ../contents/ui/calendars/GoogleCalendarManager.qml ../contents/ui/calendars/GoogleTasksManager.qml ../contents/ui/calendars/ICalManager.qml ../contents/ui/calendars/TickTickTasksManager.qml
 msgid "Could not connect"
 msgstr "Ei voitu yhdistää"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: the password couldn't be read from the keyring"
 msgstr "CalDAV: salasanaa ei voitu lukea avainnipusta"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV needs Python modules: install them in Settings > Calendars > CalDAV"
 msgstr "CalDAV tarvitsee Python-moduuleja: asenna ne kohdassa Asetukset > Kalenterit > CalDAV"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "The event was changed elsewhere meanwhile; it's loaded again"
 msgstr "Tapahtumaa muutettiin sillä välin muualla; se ladattiin uudelleen"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml ../contents/ui/config/CalendarsCalDAV.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml ../contents/ui/config/CalendarsCalDAV.qml
 msgid "Unknown error"
 msgstr "Tuntematon virhe"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
 msgid "CalDAV: %1"
 msgstr "CalDAV: %1"
 
-#: ../contents/ui/calendars/CalDAVManager.qml ../contents/ui/calendars/CalDAVTasksManager.qml
+#: ../contents/ui/calendars/CalDAVHelper.qml
 msgid "CalDAV: an unexpected answer"
 msgstr "CalDAV: odottamaton vastaus"
 
@@ -1700,6 +1700,26 @@ msgid "Moon"
 msgstr "Kuu"
 
 #: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Symbol"
+msgstr "Symboli"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Outlined symbol"
+msgstr "Ääriviivasymboli"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Emoji"
+msgstr "Emoji"
+
+#: ../contents/ui/config/ConfigViews.qml
+msgctxt "moon picture"
+msgid "Drawn moon"
+msgstr "Piirretty kuu"
+
+#: ../contents/ui/config/ConfigViews.qml
 msgid "Up next shows"
 msgstr "Seuraavaksi näyttää"
 
@@ -1923,8 +1943,8 @@ msgid "None"
 msgstr "Ei mitään"
 
 #: ../contents/ui/config/ConfigWeather.qml
-msgid "Forecast chart"
-msgstr "Ennustekaavio"
+msgid "Chart"
+msgstr "Kaavio"
 
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "Simple"
@@ -1961,6 +1981,10 @@ msgstr "Sademäärät"
 #: ../contents/ui/config/ConfigWeather.qml
 msgid "The total under the chart, the amounts at the heaviest hours"
 msgstr "Kokonaismäärä kaavion alapuolella, määrät sateisimpien tuntien kohdalla"
+
+#: ../contents/ui/config/ConfigWeather.qml
+msgid "Forecast"
+msgstr "Ennuste"
 
 #: ../contents/ui/config/GoogleLoginManager.qml
 msgid "Not signed in to this Google account. Sign in again."
@@ -3005,6 +3029,36 @@ msgstr "ddd d.M."
 #: ../contents/ui/FindTimeView.qml
 msgid "Next day"
 msgstr "Seuraava päivä"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Snow (in)"
+msgstr "Lumi (in)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Snow (cm)"
+msgstr "Lumi (cm)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Wind (mph)"
+msgstr "Tuuli (mph)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Wind (km/h)"
+msgstr "Tuuli (km/h)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Rain (%)"
+msgstr "Sade (%)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Rain (mm)"
+msgstr "Sade (mm)"
 
 #: ../contents/ui/GoToDateView.qml
 msgid "Go to Date"
@@ -4422,6 +4476,9 @@ msgstr "Ei enää tapahtumia tänään"
 msgctxt "%1 = Home, Office, ..."
 msgid "Working location: %1"
 msgstr "Työskentelypaikka: %1"
+
+#~ msgid "Forecast chart"
+#~ msgstr "Ennustekaavio"
 
 #~ msgid "Couldn't search Google Calendar"
 #~ msgstr "Google-kalenterista ei voitu etsiä"

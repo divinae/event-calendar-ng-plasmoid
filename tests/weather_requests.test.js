@@ -89,11 +89,21 @@ assert.strictEqual(OWM.iconName(w(804, '04d')[0]), 'weather-overcast')
 assert.strictEqual(OWM.iconName(w(802, '03d')[0]), 'weather-clouds')
 assert.strictEqual(OWM.iconName(undefined), 'weather-severe-alert')
 
-const response = { list: [{ dt: 100, main: { temp: 14 }, weather: w(803, '04d', 'broken clouds'), rain: { '3h': 0.5 } }] }
+const response = { list: [{ dt: 100, main: { temp: 14 }, weather: w(803, '04d', 'broken clouds'), rain: { '3h': 0.5 }, pop: 0.4, wind: { speed: 5 } }] }
 const hourly = OWM.parseHourlyData(response, 'kelvin')
 assert.deepStrictEqual(plain(hourly[0]), {
 	dt: 100, temp: 287.15, iconName: 'weather-clouds', text: 'Broken clouds', description: 'broken clouds', precipitation: 0.5,
+	pop: 0.4, snow: 0, wind: 18,
 })
+// The days from the steps: the highest chance and wind, the snow summed (cm from mm)
+const daySteps = OWM.parseHourlyData({ list: response.list.concat([
+	{ dt: 100 + 3 * 3600, main: { temp: 12 }, weather: w(803, '04d', 'broken clouds'), snow: { '3h': 3 }, pop: 0.9, wind: { speed: 2 } },
+]) }, 'kelvin')
+const stepDay = plain(OWM.daysFromSteps(daySteps))[0]
+assert.deepStrictEqual([stepDay.pop, stepDay.snow, stepDay.wind], [0.9, 0.3, 18])
+// A day of One Call: wind_speed (m/s, mph for imperial), its snow in mm
+const snowDay = plain(OWM.parseDay({ dt: 1, temp: { min: 1, max: 5 }, weather: w(600, '13d', 'snow'), pop: 0.5, snow: 12, wind_speed: 10 }, 'imperial'))
+assert.deepStrictEqual([snowDay.pop, snowDay.snow, snowDay.wind], [0.5, 1.2, 10])
 assert.strictEqual(response.list[0].temp, undefined, 'the cached response is left as it was')
 
 // A day (One Call's daily, /forecast/daily): its text the description in the language asked for, as

@@ -470,7 +470,7 @@ ColumnLayout {
 	}
 
 	//--- Next hours: temperature line with rain bars, labels every few hours (Settings > Weather >
-	// Forecast chart):
+	// Chart):
 	// - simple: a line in the accent color, plain rain bars
 	// - fancy: a smooth line colored by the temperature over a soft area, the nights shaded, a dashed
 	//   line at freezing, rounded rain bars, the high and the low in bold, a red line at the current time
@@ -485,7 +485,7 @@ ColumnLayout {
 		Layout.fillWidth: true
 		Layout.preferredHeight: Kirigami.Units.gridUnit * 7 + iconSize - Kirigami.Units.iconSizes.small
 
-		// Today: the next hours of Settings > Weather > Forecast chart > Hours shown;
+		// Today: the next hours of Settings > Weather > Chart > Hours shown;
 		// another day: its hours.
 		readonly property int hoursShown: Math.max(9, plasmoid.configuration.meteogramHours || 24)
 		readonly property var points: {
@@ -858,7 +858,7 @@ ColumnLayout {
 	}
 
 	// Under the chart: the rain the chart's hours bring in all, in the rain's color
-	// (Settings > Weather > Forecast chart > Rain amounts).
+	// (Settings > Weather > Chart > Rain amounts).
 	PlasmaComponents3.Label {
 		readonly property real rain: hourChart.visible ? ForecastChart.rainTotal(hourChart.points) : 0
 		visible: panel.showData && !panel.compact && panel.chartRainAmounts && rain > 0
@@ -870,7 +870,7 @@ ColumnLayout {
 		color: Kirigami.Theme.linkColor
 	}
 
-	//--- Next days: day, icon, high / low. With the chart's larger icons, larger here too and the
+	//--- Next days (Settings > Weather > Forecast): Simple, a row each: day, icon, high / low. With the chart's larger icons, larger here too and the
 	// text to fit them. The days given (a week at most, as far as the weather service goes:
 	// OpenWeatherMap's free API about 5), as many as fit in maxHeight, whole rows only.
 	property real maxHeight: Infinity
@@ -891,6 +891,24 @@ ColumnLayout {
 		var room = maxHeight - heightBesideDays + nextDaysList.spacing
 		return Math.max(1, Math.min(nextDays.length, Math.floor(room / nextDaysRowStep)))
 	}
+	// The room for the columns, taken once the layout has settled (a timer, not a binding): bound, the
+	// columns' new height changes the panel's and the list's in separate polishes, and the room in
+	// between, which resized them again (a polish loop, plasmashell at 100% CPU).
+	property real forecastRoom: Infinity
+	readonly property real forecastRoomNow: maxHeight - heightBesideDays
+	onForecastRoomNowChanged: forecastRoomTimer.restart()
+	Timer {
+		id: forecastRoomTimer
+		interval: 0
+		onTriggered: {
+			if (!(Math.abs(panel.forecastRoom - panel.forecastRoomNow) < 1)) {
+				panel.forecastRoom = panel.forecastRoomNow
+			}
+		}
+	}
+	// Where they fit (the settled room too: the columns or the rows), their plot shrunk to the room.
+	readonly property bool forecastFancy: nextDaysWanted && plasmoid.configuration.weatherForecastStyle === 'fancy'
+		&& forecastRoom >= forecastColumns.minimumHeight
 	SectionDivider {
 		visible: panel.nextDaysWanted
 	}
@@ -899,8 +917,17 @@ ColumnLayout {
 		visible: panel.nextDaysWanted
 		Layout.fillWidth: true
 		spacing: 2
+		// Fancy (Settings > Weather > Forecast): the days as columns, where they fit; else the rows.
+		ForecastColumns {
+			id: forecastColumns
+			visible: panel.forecastFancy
+			Layout.fillWidth: true
+			days: visible ? panel.nextDays : []
+			largeIcons: panel.largeIcons
+			availableHeight: panel.forecastRoom
+		}
 		Repeater {
-			model: panel.nextDaysWanted ? panel.nextDays.slice(0, panel.nextDaysShown) : []
+			model: panel.nextDaysWanted && !panel.forecastFancy ? panel.nextDays.slice(0, panel.nextDaysShown) : []
 			RowLayout {
 				Layout.fillWidth: true
 				spacing: Kirigami.Units.smallSpacing

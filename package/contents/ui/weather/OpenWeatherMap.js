@@ -126,6 +126,14 @@ function sentence(text) {
 	return text.charAt(0).toUpperCase() + text.substr(1)
 }
 
+// The wind in km/h (m/s from the API), mph for imperial (as the API gives it); undefined without one.
+function windSpeed(value, units) {
+	if (typeof value !== 'number' || !isFinite(value)) {
+		return undefined
+	}
+	return units === 'imperial' ? value : value * 3.6
+}
+
 // Rain and snow in mm: a number (days) or { '1h': mm } / { '3h': mm } (hours).
 function amount(value, key) {
 	if (typeof value === 'number') {
@@ -162,6 +170,10 @@ function parseDay(item, units) {
 		text: sentence(weather ? weather.description : ''),
 		description: weather ? weather.description : '',
 		precipitation: amount(item.rain) + amount(item.snow),
+		// The Forecast's columns: the chance of rain, the snow in cm (mm of it), the wind.
+		pop: typeof item.pop === 'number' ? item.pop : undefined,
+		snow: amount(item.snow) / 10,
+		wind: windSpeed(isFinite(item.wind_speed) ? item.wind_speed : item.speed, units),
 		notes: dayNotes(temp),
 	}
 }
@@ -182,6 +194,9 @@ function parseHour(item, units, stepKey) {
 		text: sentence(weather ? weather.description : ''),
 		description: weather ? weather.description : '',
 		precipitation: amount(item.rain, stepKey) + amount(item.snow, stepKey),
+		pop: typeof item.pop === 'number' ? item.pop : undefined,
+		snow: amount(item.snow, stepKey) / 10,
+		wind: windSpeed(item.wind ? item.wind.speed : item.wind_speed, units),
 	}
 }
 
@@ -238,6 +253,16 @@ function daysFromSteps(steps) {
 		day.temp.min = Math.min(day.temp.min, step.temp)
 		day.temp.max = Math.max(day.temp.max, step.temp)
 		day.precipitation += step.precipitation || 0
+		// The day's chance of rain and wind: its steps' highest; its snow: their sum.
+		if (step.pop !== undefined) {
+			day.pop = Math.max(day.pop || 0, step.pop)
+		}
+		if (step.snow !== undefined) {
+			day.snow = (day.snow || 0) + step.snow
+		}
+		if (step.wind !== undefined) {
+			day.wind = Math.max(day.wind || 0, step.wind)
+		}
 		day.steps.push(step)
 	})
 	return days.map(function(day) {
@@ -255,6 +280,9 @@ function daysFromSteps(steps) {
 			text: described.text,
 			description: described.description,
 			precipitation: Math.round(day.precipitation * 10) / 10,
+			pop: day.pop,
+			snow: day.snow,
+			wind: day.wind,
 			notes: '',
 		}
 	})

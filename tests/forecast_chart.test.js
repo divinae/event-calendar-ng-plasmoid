@@ -82,3 +82,22 @@ assert.deepStrictEqual(plain(C.rainPeaks(rain([0, 0.2, 0, 0, 0.9, 0]), 1, 0.3)),
 assert.ok(Math.abs(C.rainTotal(rain([0.2, 0, 1.3, undefined])) - 1.5) < 1e-9)
 
 console.log('PASS forecast_chart')
+
+//--- The Forecast's columns: the bars there is data for, values and scale
+{
+	const days = [
+		{ precipitation: 3, pop: 0.86, snow: 0.4, wind: 31 },
+		{ precipitation: 0, pop: 0.01, snow: 0, wind: 9 },
+	]
+	assert.deepStrictEqual(plain(C.dayMetrics(days)), ['rain', 'snow', 'wind'])
+	assert.deepStrictEqual(plain(C.dayMetrics([{ precipitation: 1 }])), ['rain'])
+	assert.strictEqual(C.rainAsChance(days), true)
+	assert.strictEqual(C.rainAsChance([{ precipitation: 1 }]), false)
+	assert.strictEqual(Math.round(C.dayValue(days[0], 'rain', true)), 86)
+	assert.strictEqual(C.dayValue(days[0], 'rain', false), 3)
+	assert.strictEqual(C.dayValue({}, 'wind', false), 0)
+	assert.strictEqual(C.dayScale(days, 'rain', true), 100)
+	assert.strictEqual(C.dayScale(days, 'rain', false), 5)
+	assert.strictEqual(C.dayScale(days, 'snow', false), 2)
+	assert.strictEqual(C.dayScale(days, 'wind', false), 31)
+}
