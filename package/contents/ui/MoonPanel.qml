@@ -98,8 +98,10 @@ ColumnLayout {
 				font.family: "emoji"
 				font.pointSize: -1
 				font.pixelSize: Math.round(parent.height * 0.85)
-				// The 8 emoji by the glyph's age (0..27), so the main phases show on their own day.
-				text: ["\u{1F311}", "\u{1F312}", "\u{1F313}", "\u{1F314}", "\u{1F315}", "\u{1F316}", "\u{1F317}", "\u{1F318}"][Math.round(panel.info.glyph / 3.5) % 8]
+				text: ({
+					new: "\u{1F311}", waxingCrescent: "\u{1F312}", firstQuarter: "\u{1F313}", waxingGibbous: "\u{1F314}",
+					full: "\u{1F315}", waningGibbous: "\u{1F316}", lastQuarter: "\u{1F317}", waningCrescent: "\u{1F318}",
+				})[panel.info.phaseKey] || "\u{1F311}"
 			}
 			Loader {
 				anchors.fill: parent
