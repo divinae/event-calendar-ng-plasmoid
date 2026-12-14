@@ -1,3 +1,20 @@
+## v1.25.0 - December 14 2026
+
+Thanks to frispete (#55), JAnt5 (#57) and Kz-8 (#58).
+
+### Day view
+* **The moon's picture as an option** (Settings > Views > Moon): the Weather Icons symbol, outlined, the 8 emoji or a moon drawn at the exact phase (#55). The default keeps the symbol.
+
+### Weather
+* **The next days as columns** (Settings > Weather > Forecast > Style: Fancy): each day's high and low as a bar on one scale, colored by the temperature, behind it the chance of rain (else its amount), the snow or the wind, chosen in a menu above the columns or by right click (#55). The default (Simple) keeps the rows. Settings > Weather > "Forecast chart" is now "Chart".
+
+### Google
+* **Events show when KWallet is unlocked late after login**: a keyring that doesn't answer in time is asked again (after 5 s, 15 s, 60 s, then every 5 minutes) and the cached events stay shown meanwhile; before, the accounts showed no events until the settings were applied again (#57, fixes #56).
+* **The calendar's default reminders are kept after a restart**: events using them no longer fall back to the widget's reminder time (#58).
+
+### Install
+* **Debian/Ubuntu: the right KNotifications package** (`qml6-module-org-kde-notifications`) in the install script and the ReadMe (#57).
+
 ## v1.24.0 - November 24 2026
 
 Thanks to Thokas (#47–#53).

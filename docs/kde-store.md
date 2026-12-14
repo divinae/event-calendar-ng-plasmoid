@@ -28,7 +28,7 @@ version, the changelog and the file for each release.
 
 **Version**
 
-    1.24.0
+    1.25.0
 
 **License**
 
@@ -89,6 +89,16 @@ Bugs and ideas: https://github.com/divinae/event-calendar-ng-plasmoid/issues
 
 Support: https://ko-fi.com/divinae4535
 Made with AI: the changes in this fork are mostly written with Claude, Anthropic's AI assistant. I decide what goes in and review every change before a release.
+```
+
+**Changelog (1.25.0)**
+
+```
+- Day view: the moon's picture as an option (symbol, outlined, emoji or drawn)
+- Weather: the next days as columns, with rain, snow or wind bars (Forecast style "Fancy")
+- Google: events show when KWallet is unlocked late after login; the calendar's default reminders kept after a restart
+- Debian/Ubuntu: the right KNotifications package in the install script
+- Thanks to frispete, JAnt5 and Kz-8
 ```
 
 **Changelog (1.24.0)**
@@ -248,8 +258,8 @@ Made with AI: the changes in this fork are mostly written with Claude, Anthropic
 
 ## Files
 
-- **Product file:** `eventcalendar-ng-v1.24.0.plasmoid` from the
-  [v1.24.0 release](https://github.com/divinae/event-calendar-ng-plasmoid/releases/tag/v1.24.0),
+- **Product file:** `eventcalendar-ng-v1.25.0.plasmoid` from the
+  [v1.25.0 release](https://github.com/divinae/event-calendar-ng-plasmoid/releases/tag/v1.25.0),
   or `./build`.
 - **Screenshots** (`docs/screenshots/`, mock data; the store takes at most 5), in this order:
   1. `month.png` (the cover)
