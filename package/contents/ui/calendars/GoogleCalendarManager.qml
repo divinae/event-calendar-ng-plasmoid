@@ -22,6 +22,9 @@ CalendarManager {
 	property var accountsStore
 	property string accountId: ""
 	property string accountLabel: ""
+	// The stored list is fetched again once per start: it may be stale, or saved before it kept
+	// the default reminders (#58).
+	property bool calendarListFetched: false
 
 	Logger {
 		id: logger
@@ -91,7 +94,7 @@ CalendarManager {
 		if (!account) {
 			return
 		}
-		if (!account.calendarList || !account.calendarList.length) {
+		if (!calendarListFetched || !account.calendarList || !account.calendarList.length) {
 			fetchGoogleCalendarList()
 			return
 		}
@@ -109,6 +112,7 @@ CalendarManager {
 				handleError(err, data, xhr)
 				return
 			}
+			calendarListFetched = true
 			accountsStore.applyCalendarList(accountId, data.items)
 			fetchGoogleAccountEvents(getCalendarIdList())
 			googleCalendarManager.asyncRequestsDone += 1

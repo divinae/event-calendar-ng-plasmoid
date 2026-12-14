@@ -114,6 +114,16 @@ function serializableCalendar(calendar) {
 	if (calendar && typeof calendar.primary === "boolean") {
 		safe.primary = calendar.primary
 	}
+	// Used by events with reminders.useDefault (GoogleCalendarManager.parseReminderMinutes).
+	if (calendar && Array.isArray(calendar.defaultReminders)) {
+		safe.defaultReminders = []
+		for (var i = 0; i < calendar.defaultReminders.length; i++) {
+			var reminder = calendar.defaultReminders[i]
+			if (reminder && typeof reminder.method === "string" && typeof reminder.minutes === "number" && isFinite(reminder.minutes)) {
+				safe.defaultReminders.push({ method: reminder.method, minutes: reminder.minutes })
+			}
+		}
+	}
 	// Which video conferencing the calendar allows (eg: hangoutsMeet), for the event editor.
 	var conference = calendar && calendar.conferenceProperties
 	if (conference && Array.isArray(conference.allowedConferenceSolutionTypes)) {
