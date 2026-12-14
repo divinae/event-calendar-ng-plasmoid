@@ -240,9 +240,9 @@ function rainAsChance(days) {
 	return (days || []).some(function(day) { return typeof day.pop === 'number' })
 }
 
-// A day's bar value: the chance in % (0..100), the rain in mm, the snow in cm or the wind's speed.
+// A day's bar value: the chance in % (0..100), the rain in mm (day.rain, else precipitation), the snow in cm or the wind's speed.
 function dayValue(day, metric, asChance) {
-	var value = metric === 'rain' ? (asChance ? day.pop * 100 : day.precipitation)
+	var value = metric === 'rain' ? (asChance ? day.pop * 100 : typeof day.rain === 'number' ? day.rain : day.precipitation)
 		: metric === 'snow' ? day.snow : day.wind
 	return typeof value === 'number' && isFinite(value) ? Math.max(0, value) : 0
 }

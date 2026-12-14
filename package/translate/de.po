@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: eventcalendar\n"
 "Report-Msgid-Bugs-To: https://github.com/divinae/plasma-applet-"
 "eventcalendar\n"
-"POT-Creation-Date: 2026-12-01 17:37+0100\n"
+"POT-Creation-Date: 2026-12-14 15:20+0000\n"
 "PO-Revision-Date: 2021-04-09 19:18+0200\n"
 "Last-Translator: Tim Lehner <tim.le20tl@gmail.com>\n"
 "Language-Team: German <>\n"
@@ -3515,6 +3515,11 @@ msgstr "Wind (km/h)"
 msgctxt "weather forecast bars"
 msgid "Rain (%)"
 msgstr "Niederschlag (%)"
+
+#: ../contents/ui/ForecastColumns.qml
+msgctxt "weather forecast bars"
+msgid "Rain (in)"
+msgstr "Niederschlag (in)"
 
 #: ../contents/ui/ForecastColumns.qml
 msgctxt "weather forecast bars"

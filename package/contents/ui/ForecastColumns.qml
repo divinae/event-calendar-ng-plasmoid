@@ -50,16 +50,21 @@ ColumnLayout {
 		switch (key) {
 		case 'snow': return units === 'imperial' ? i18nc("weather forecast bars", "Snow (in)") : i18nc("weather forecast bars", "Snow (cm)")
 		case 'wind': return units === 'imperial' ? i18nc("weather forecast bars", "Wind (mph)") : i18nc("weather forecast bars", "Wind (km/h)")
-		default: return asChance ? i18nc("weather forecast bars", "Rain (%)") : i18nc("weather forecast bars", "Rain (mm)")
+		default: return asChance ? i18nc("weather forecast bars", "Rain (%)")
+			: units === 'imperial' ? i18nc("weather forecast bars", "Rain (in)") : i18nc("weather forecast bars", "Rain (mm)")
 		}
 	}
 	// A day's value under its bar: whole numbers, the snow and the rain amount with one decimal below 10.
 	function valueText(day) {
 		var value = ForecastChart.dayValue(day, metric, asChance)
+		var rainAmount = metric === 'rain' && !asChance
 		if (metric === 'snow' && units === 'imperial') {
 			value = value / 2.54
+		} else if (rainAmount && units === 'imperial') {
+			value = value / 25.4
 		}
-		var decimals = (metric === 'snow' || (metric === 'rain' && !asChance)) && value > 0 && value < 10 ? 1 : 0
+		var decimals = rainAmount && units === 'imperial' && value > 0 && value < 1 ? 2
+			: (metric === 'snow' || rainAmount) && value > 0 && value < 10 ? 1 : 0
 		return Number(value).toLocaleString(Qt.locale(), 'f', decimals)
 	}
 	function chooseMetric(key) {

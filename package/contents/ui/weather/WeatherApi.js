@@ -55,6 +55,7 @@ function getRainUnits(config) {
 			description: 'clear sky',  // Sentence (shown in the tooltip)
 			notes: 'Morning: 13°\nEvening: 5°', // Tooltip subtext (Optional)
 			pop: 0.8, // The chance of rain, 0..1 (Optional; the Forecast's columns)
+			rain: 4.2, // The rain in mm, when precipitation is in another unit (Optional; the Forecast's columns)
 			snow: 1.5, // Snow in cm (Optional)
 			wind: 31, // The strongest wind, km/h (mph for imperial) (Optional)
 		},

@@ -122,8 +122,9 @@ function updateDailyWeather(config, callback) {
 				description: info.text,
 				precipitation: precipitation,
 				// The Forecast's columns (Settings > Weather > Forecast > Fancy): the chance of rain, the
-				// snow in cm (inches asked for imperial) and the strongest wind.
+				// rain in mm and the snow in cm (inches asked for imperial) and the strongest wind.
 				pop: optional(daily.precipitation_probability_max, i, 0.01),
+				rain: precipitation * (units === 'imperial' ? 25.4 : 1),
 				snow: optional(daily.snowfall_sum, i, units === 'imperial' ? 2.54 : 1),
 				wind: optional(daily.wind_speed_10m_max, i, 1),
 				notes: precipitation > 0 ? 'Precipitation: ' + precipitation + ' ' + precipitationUnit : '',
