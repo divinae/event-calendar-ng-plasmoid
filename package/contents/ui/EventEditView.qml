@@ -530,6 +530,9 @@ Rectangle {
 		if (defaultTitles.indexOf(titleField.text.trim()) >= 0) {
 			titleField.text = type === 'outOfOffice' ? defaultTitles[1] : (type === 'focusTime' ? defaultTitles[2] : '')
 		}
+		if (type === 'outOfOffice' && eventType !== type) {
+			allDayCheckBox.checked = true // As Google Calendar does
+		}
 		eventType = type
 	}
 	function typeOptions() {
