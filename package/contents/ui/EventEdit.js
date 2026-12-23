@@ -28,7 +28,11 @@ function dateObjChanged(oldObj, newObj) {
 }
 
 // The event `item` gets other times: all day switched, or start / end (Google objects) moved.
-function timesChanged(item, allDay, start, end) {
-	var wasAllDay = !!(item.start && item.start.date)
-	return wasAllDay !== allDay || dateObjChanged(item.start, start) || dateObjChanged(item.end, end)
+function timesChanged(item, start, end) {
+	return dateObjChanged(item.start, start) || dateObjChanged(item.end, end)
+}
+
+// Times from midnight to a later midnight: one or more whole days.
+function isWholeDays(start, end) {
+	return end > start && start.getTime() === Shared.startOfDay(start).getTime() && end.getTime() === Shared.startOfDay(end).getTime()
 }

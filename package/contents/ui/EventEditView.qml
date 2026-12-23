@@ -199,7 +199,7 @@ Rectangle {
 
 	// The rule for the repeat options, for an event starting on `start`.
 	function repeatRuleAt(start) {
-		var allDay = taskMode ? !taskTimed : allDayCheckBox.checked
+		var allDay = taskMode ? !taskTimed : allDayCheckBox.checked && !allDayAsTimes
 		var rule
 		if (repeatKey === 'original') {
 			rule = originalRule
@@ -514,13 +514,16 @@ Rectangle {
 	// Existing event: its settings as loaded (JSON of EventTypes.properties), '' until known (a copy
 	// from the disk cache doesn't have them: they come from the server copy).
 	property string initialTypeProperties: ""
-	// No guests, video call, location or free time on these (Google refuses them), nor all day.
+	// No guests, video call, location or free time on these (Google refuses them).
 	readonly property bool isSpecialType: EventTypes.isSpecial(effectiveType)
-	onIsSpecialTypeChanged: {
-		if (isSpecialType) {
+	readonly property bool canBeAllDay: EventTypes.canBeAllDay(effectiveType)
+	onCanBeAllDayChanged: {
+		if (!canBeAllDay) {
 			allDayCheckBox.checked = false
 		}
 	}
+	// All day on out of office: sent as times from midnight to midnight, not dates.
+	readonly property bool allDayAsTimes: allDayCheckBox.checked && EventTypes.allDayAsTimes(effectiveType)
 	function setEventType(type) {
 		// A title for an empty one, as Google Calendar does.
 		var defaultTitles = ['', i18n("Out of office"), i18n("Focus time")]
@@ -732,19 +735,21 @@ Rectangle {
 		if (!allDayCheckBox.checked) {
 			return timedObj(startInstant())
 		}
+		if (allDayAsTimes) {
+			return timedObj(fromWall(Shared.startOfDay(durationSelector.startDateTime)))
+		}
 		return { date: Shared.localeDateString(durationSelector.startDateTime) }
 	}
 	function endObj() {
 		if (!allDayCheckBox.checked) {
 			return timedObj(endInstant())
 		}
-		var dayAfter = new Date(durationSelector.endDateTime)
-		dayAfter.setDate(dayAfter.getDate() + 1)
-		return { date: Shared.localeDateString(dayAfter) }
+		var dayAfter = Shared.startOfDay(Shared.addDays(durationSelector.endDateTime, 1))
+		return allDayAsTimes ? timedObj(fromWall(dayAfter)) : { date: Shared.localeDateString(dayAfter) }
 	}
 	// The form's times differ from those of `item` (all day, start, end or time zone).
 	function timesChanged(item) {
-		return EventEdit.timesChanged(item, allDayCheckBox.checked, startObj(), endObj()) || timeZoneChanged
+		return EventEdit.timesChanged(item, startObj(), endObj()) || timeZoneChanged
 	}
 	// The changes to `item` that an event and its whole series both get: text fields, color, show
 	// as / visibility, video call, type settings and reminders.
@@ -943,21 +948,23 @@ Rectangle {
 		}
 		fillReminders(item, asCopy)
 		fillAvailability(item, asCopy)
-		var allDay = !!(item.start && item.start.date)
-		allDayCheckBox.checked = allDay
 		timeZone = defaultTimeZone(item)
 		if (!asCopy) {
 			initialTimeZone = timeZone
 		}
 		var start = new Date(item.startDateTime)
 		var end = new Date(item.endDateTime)
+		var allDay = !!(item.start && item.start.date)
+		if (!allDay) {
+			start = toWall(start)
+			end = toWall(end)
+			allDay = EventTypes.allDayAsTimes(EventTypes.eventType(item)) && EventEdit.isWholeDays(start, end)
+		}
+		allDayCheckBox.checked = allDay
 		if (allDay) {
 			end.setDate(end.getDate() - 1) // Inclusive last day in the form
 			start.setHours(9, 0, 0, 0) // Times used if All day is unchecked
 			end.setHours(10, 0, 0, 0)
-		} else {
-			start = toWall(start)
-			end = toWall(end)
 		}
 		durationSelector.startDateTime = start
 		durationSelector.endDateTime = end
@@ -1346,7 +1353,7 @@ Rectangle {
 
 				PlasmaComponents3.CheckBox {
 					id: allDayCheckBox
-					visible: !form.isSpecialType && !form.taskMode
+					visible: form.canBeAllDay && !form.taskMode
 					text: i18n("All day")
 				}
 

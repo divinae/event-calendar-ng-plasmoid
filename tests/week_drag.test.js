@@ -108,6 +108,14 @@ assert.deepStrictEqual(JSON.parse(JSON.stringify(s)), { start: { date: '2026-03-
 s = S.shiftedTimes({ start: { date: '2026-03-28' }, end: { date: '2026-03-29' } },
 	new Date(2026, 3, 4), { date: '2026-04-05' }, { date: '2026-04-06' }, 'UTC')
 assert.deepStrictEqual(JSON.parse(JSON.stringify(s)), { start: { date: '2026-03-29' }, end: { date: '2026-03-30' } })
+// All-day out of office (timed, midnight to midnight), edited on the 25 h day of 25 October: the
+// series still ends at midnight.
+s = S.shiftedTimes({ start: { dateTime: '2026-10-16T22:00:00Z', timeZone: 'Europe/Warsaw' }, end: { dateTime: '2026-10-17T22:00:00Z' } },
+	new Date(2026, 9, 25), { dateTime: '2026-10-24T22:00:00Z' }, { dateTime: '2026-10-25T23:00:00Z' }, 'UTC')
+assert.deepStrictEqual(JSON.parse(JSON.stringify(s)), {
+	start: { dateTime: '2026-10-16T22:00:00.000Z', timeZone: 'Europe/Warsaw' },
+	end: { dateTime: '2026-10-17T22:00:00.000Z', timeZone: 'Europe/Warsaw' },
+})
 s = S.shiftedTimes({ start: { date: '2026-03-21' }, end: { date: '2026-03-23' } },
 	new Date(2026, 2, 28), { date: '2026-03-28' }, { date: '2026-03-30' }, 'UTC')
 assert.deepStrictEqual(JSON.parse(JSON.stringify(s)), { start: { date: '2026-03-21' }, end: { date: '2026-03-23' } }, 'two days over the change')

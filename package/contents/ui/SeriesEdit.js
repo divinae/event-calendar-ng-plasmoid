@@ -13,6 +13,10 @@ function instant(obj) {
 	return Shared.parseLocalDate(obj.date).getTime()
 }
 
+function isMidnight(d) {
+	return d.getTime() === Shared.startOfDay(d).getTime()
+}
+
 // "2026-11-03T10:00:00": a local time without offset (a floating time for CalDAV).
 function localDateTimeString(d) {
 	var pad = function(n) { return (n < 10 ? '0' : '') + n }
@@ -32,9 +36,12 @@ function shiftedTimes(series, occurrenceStart, start, end, timeZone) {
 	var seriesStart = new Date(instant(series.start))
 	seriesStart.setDate(seriesStart.getDate() + dayShift)
 	seriesStart.setHours(newStart.getHours(), newStart.getMinutes(), 0, 0)
+	// Whole days (dates, or an all-day out of office's midnights): on a daylight saving day the
+	// length in ms isn't a multiple of 24 h.
+	var newEnd = new Date(instant(end))
+	var wholeDays = start.date || (isMidnight(newStart) && isMidnight(newEnd))
+	var seriesEnd = wholeDays ? Shared.addDays(seriesStart, Math.round(duration / 86400000)) : new Date(seriesStart.getTime() + duration)
 	if (start.date) {
-		// Whole days: on a daylight saving day the length in ms isn't a multiple of 24 h.
-		var seriesEnd = Shared.addDays(seriesStart, Math.round(duration / 86400000))
 		return {
 			start: { date: Shared.localDateString(seriesStart) },
 			end: { date: Shared.localDateString(seriesEnd) },
@@ -44,11 +51,11 @@ function shiftedTimes(series, occurrenceStart, start, end, timeZone) {
 	if (!zone) {
 		return {
 			start: { dateTime: localDateTimeString(seriesStart) },
-			end: { dateTime: localDateTimeString(new Date(seriesStart.getTime() + duration)) },
+			end: { dateTime: localDateTimeString(seriesEnd) },
 		}
 	}
 	return {
 		start: { dateTime: seriesStart.toISOString(), timeZone: zone },
-		end: { dateTime: new Date(seriesStart.getTime() + duration).toISOString(), timeZone: zone },
+		end: { dateTime: seriesEnd.toISOString(), timeZone: zone },
 	}
 }

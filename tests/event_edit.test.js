@@ -34,10 +34,22 @@ assert.ok(E.dateObjChanged({ date: '2026-10-20' }, { dateTime: '2026-10-20T09:00
 
 const timed = { start: { dateTime: '2026-10-20T10:00:00+02:00' }, end: { dateTime: '2026-10-20T11:00:00+02:00' } }
 const same = [{ dateTime: '2026-10-20T08:00:00.000Z' }, { dateTime: '2026-10-20T09:00:00.000Z' }]
-assert.ok(!E.timesChanged(timed, false, same[0], same[1]))
-assert.ok(E.timesChanged(timed, false, same[0], { dateTime: '2026-10-20T09:30:00.000Z' }), 'end moved')
-assert.ok(E.timesChanged(timed, true, { date: '2026-10-20' }, { date: '2026-10-21' }), 'now all day')
+assert.ok(!E.timesChanged(timed, same[0], same[1]))
+assert.ok(E.timesChanged(timed, same[0], { dateTime: '2026-10-20T09:30:00.000Z' }), 'end moved')
+assert.ok(E.timesChanged(timed, { date: '2026-10-20' }, { date: '2026-10-21' }), 'now all day')
 const allDay = { start: { date: '2026-10-20' }, end: { date: '2026-10-21' } }
-assert.ok(!E.timesChanged(allDay, true, { date: '2026-10-20' }, { date: '2026-10-21' }))
+assert.ok(!E.timesChanged(allDay, { date: '2026-10-20' }, { date: '2026-10-21' }))
+
+// All-day out of office: timed, midnight to midnight.
+const ooo = { start: { dateTime: '2026-10-19T22:00:00Z' }, end: { dateTime: '2026-10-21T22:00:00Z' } }
+assert.ok(!E.timesChanged(ooo, { dateTime: '2026-10-20T00:00:00+02:00' }, { dateTime: '2026-10-22T00:00:00+02:00' }), 'same days')
+assert.ok(E.timesChanged(ooo, { dateTime: '2026-10-20T00:00:00+02:00' }, { dateTime: '2026-10-23T00:00:00+02:00' }), 'a day longer')
+assert.ok(E.timesChanged(ooo, { date: '2026-10-20' }, { date: '2026-10-22' }), 'now dates')
+
+assert.ok(E.isWholeDays(new Date(2026, 9, 20), new Date(2026, 9, 21)), 'one day')
+assert.ok(E.isWholeDays(new Date(2026, 9, 20), new Date(2026, 9, 23)), 'three days')
+assert.ok(!E.isWholeDays(new Date(2026, 9, 20), new Date(2026, 9, 20)), 'empty')
+assert.ok(!E.isWholeDays(new Date(2026, 9, 20, 9), new Date(2026, 9, 21)), 'starts at 9')
+assert.ok(!E.isWholeDays(new Date(2026, 9, 20), new Date(2026, 9, 20, 23, 59)), 'ends before midnight')
 
 console.log('PASS event_edit')

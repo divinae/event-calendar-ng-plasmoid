@@ -92,4 +92,8 @@ assert.deepStrictEqual(plain(T.autoDecline({ eventType: 'outOfOffice', outOfOffi
 assert.deepStrictEqual(plain(T.autoDecline({ eventType: 'outOfOffice' })), { declines: '', message: '' })
 assert.deepStrictEqual(plain(T.autoDecline({ outOfOfficeProperties: { autoDeclineMode: 'declineAllConflictingInvitations' } })), { declines: '', message: '' }, 'not out of office')
 
+// All day: out of office as times (Google refuses its dates), focus time not at all.
+assert.ok(T.canBeAllDay('default') && T.canBeAllDay('outOfOffice') && !T.canBeAllDay('focusTime'))
+assert.ok(T.allDayAsTimes('outOfOffice') && !T.allDayAsTimes('default') && !T.allDayAsTimes('focusTime'))
+
 console.log('event_types: ok')

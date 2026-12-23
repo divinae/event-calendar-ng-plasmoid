@@ -158,6 +158,15 @@ function isSpecial(type) {
 	return type === 'outOfOffice' || type === 'focusTime'
 }
 
+// Google refuses all-day dates (start.date) on these. Out of office is still all day the way
+// Google Calendar makes it: timed, midnight to midnight.
+function canBeAllDay(type) {
+	return !isSpecial(type) || allDayAsTimes(type)
+}
+function allDayAsTimes(type) {
+	return type === 'outOfOffice'
+}
+
 // Settings of a special type, from the editor: { autoDeclineMode, declineMessage, chatStatus }.
 function properties(type, options) {
 	options = options || {}
